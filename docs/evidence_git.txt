@@ -1,0 +1,3 @@
+e3365e7 docs: README 与 Windows 运行截图
+640f5fa fix: AppBar 增加新建/保存入口（Windows 任务栏遮挡 FAB，点击落空）
+ab2c0e7 feat: local_store（shared_preferences 主题记忆 + sqflite CRUD + LIKE 搜索 + JSON 导出）
