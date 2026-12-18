@@ -186,6 +186,11 @@ class _HomePageState extends State<HomePage> {
         title: const Text('local_store · 备忘录'),
         actions: [
           IconButton(
+            tooltip: '新建备忘录',
+            onPressed: () => _openEditor(),
+            icon: const Icon(Icons.add),
+          ),
+          IconButton(
             tooltip: '搜索',
             onPressed: () {
               setState(() {
@@ -421,7 +426,16 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
   Widget build(BuildContext context) {
     final editing = widget.note != null;
     return Scaffold(
-      appBar: AppBar(title: Text(editing ? '编辑备忘录' : '新建备忘录')),
+      appBar: AppBar(
+        title: Text(editing ? '编辑备忘录' : '新建备忘录'),
+        actions: [
+          IconButton(
+            tooltip: '保存',
+            onPressed: _save,
+            icon: const Icon(Icons.save_outlined),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
